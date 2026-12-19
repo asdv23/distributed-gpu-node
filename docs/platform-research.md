@@ -53,12 +53,14 @@ Each fact is tagged with its data class. Dates are when it was checked.
 
 | Fact | Class | Evidence |
 |---|---|---|
-| Host earnings per GPU class over the last 7 days (mean, p25, p75, p99, `work` = % of time with a job), idle time included: `https://cdn.salad.com/site-data/earning-rates.json`, public | collected | feed; [earning rates](https://community.salad.com/gpu-earning-rates-november-2026) |
+| Earnings by GPU class over the last 7 days (mean, p25, p75, p99), per chopping hour including time waiting, with compute, bandwidth sharing and mining included; `work` = percentage of chopping hours with a GPU container job: `https://cdn.salad.com/site-data/earning-rates.json`, public | collected | feed; [earning rates](https://salad.com/earning-rates/) |
 | Demand monitor per GPU: demand tier, earning-rate range, `utilizationPct` (undocumented, range 0-400): `https://app-api.salad.com/api/v2/demand-monitor/gpu`, public | collected | feed |
 | Salad's classes do not separate memory variants (an RTX 3060 8 GB and 12 GB are one class) | collected | feed |
 | Hosts: Windows 10/11 with WSL2 only; no public IP or port forwarding mentioned (customer traffic enters through Salad's gateway); 20 Mbps upload recommended | official_doc | [compatibility](https://support.salad.com/faq/compatibility/is-my-machine-compatible-with-salad), [overview](https://docs.salad.com/container-engine/explanation/core-concepts/overview) |
 | No jobs behind a VPN or proxy; whether salad.com is reachable from mainland China is not verified | official_doc, assumption | [unblocking Salad](https://support.salad.com/article/186-how-to-unblock-salad-with-your-isp) |
 | Balance is redeemed for PayPal (USD), prepaid or gift cards; no bank withdrawal | official_doc | [withdrawals](https://support.salad.com/faq/your-account/is-there-a-withdrawal-limit) |
+
+Use the published average as a network reference, not as the realized GPU-only rate of the node. It already includes waiting time. Multiplying the published mean by `work / 100` would discount waiting time twice. For a node-level check, record earnings and whole-machine wall energy for the same interval. The [worked overnight example from Ministry of Gaming](https://www.ministryofgaming.com/blog/salad-gpu-earnings) shows why a mixed balance change cannot establish GPU-container earnings.
 
 ## Akash Network and others (checked 2026-11-24)
 
